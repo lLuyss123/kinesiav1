@@ -1,0 +1,148 @@
+{
+  "entities": {
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "KINESIA learner profile and LSC learning progress for a user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the learner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name shown in the sidebar and profile."
+        },
+        "initials": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4,
+          "description": "Two-letter avatar initials."
+        },
+        "xp": {
+          "type": "integer",
+          "description": "Total experience points earned."
+        },
+        "streakDays": {
+          "type": "integer",
+          "description": "Consecutive learning days."
+        },
+        "level": {
+          "type": "integer",
+          "description": "Current LSC mastery level."
+        },
+        "completedLessonIds": {
+          "type": "array",
+          "description": "List of completed lesson identifiers (max 20)."
+        },
+        "practicedSignIds": {
+          "type": "array",
+          "description": "List of practiced LSC dictionary sign identifiers (max 50)."
+        },
+        "badges": {
+          "type": "array",
+          "description": "Unlocked KINESIA achievement identifiers (max 20)."
+        },
+        "gamesPlayed": {
+          "type": "integer",
+          "description": "Total mini-games completed."
+        },
+        "dailyGoalDone": {
+          "type": "boolean",
+          "description": "Whether the daily Kino challenge has been completed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "initials",
+        "xp",
+        "streakDays",
+        "level",
+        "completedLessonIds",
+        "practicedSignIds",
+        "badges",
+        "gamesPlayed",
+        "dailyGoalDone",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GameSession": {
+      "title": "GameSession",
+      "description": "Record of a completed LSC educational game session.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "gameType": {
+          "type": "string",
+          "enum": ["memoria", "adivina", "deletreo", "leccion"],
+          "description": "Identifier of the educational game or lesson played."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Spanish display title of the session."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Score or accuracy percentage (0-100)."
+        },
+        "xpEarned": {
+          "type": "integer",
+          "description": "XP awarded for this session."
+        },
+        "durationSec": {
+          "type": "integer",
+          "description": "Duration of the session in seconds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "gameType",
+        "title",
+        "score",
+        "xpEarned",
+        "durationSec",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProgress" },
+      "description": "Learner progress and profile document owned exclusively by the authenticated user."
+    },
+    "/users/{userId}/gameSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/GameSession" },
+      "description": "Subcollection of completed LSC game and lesson sessions owned by the user."
+    }
+  }
+}

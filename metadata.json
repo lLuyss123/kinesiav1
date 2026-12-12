@@ -1,0 +1,6 @@
+{
+  "name": "KINESIA",
+  "description": "Aprende Lenguaje de Señas Colombiana (LSC) con juegos interactivos, retos de 2 minutos y Kino, tu guía.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
